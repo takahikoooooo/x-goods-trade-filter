@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Xグッズ交換フィルター</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="search-panel" aria-labelledby="app-title">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">X goods trade helper</p>
+            <h1 id="app-title">譲と求を見分ける交換検索ツール</h1>
+          </div>
+          <span class="status-pill">APIなしMVP</span>
+        </div>
+
+        <form id="search-form" class="form-grid">
+          <label>
+            <span>作品名</span>
+            <input id="work-title" type="text" placeholder="例: ハイキュー" autocomplete="off">
+          </label>
+          <label>
+            <span>探したいキャラ・グッズ</span>
+            <input id="target-name" type="text" placeholder="例: 影山 缶バッジ" autocomplete="off" required>
+          </label>
+          <fieldset class="segmented" aria-label="探したい条件">
+            <legend>条件</legend>
+            <label>
+              <input type="radio" name="intent" value="offer" checked>
+              <span>譲を探す</span>
+            </label>
+            <label>
+              <input type="radio" name="intent" value="want">
+              <span>求を探す</span>
+            </label>
+          </fieldset>
+          <label>
+            <span>グッズ種別</span>
+            <input id="item-type" type="text" placeholder="例: アクスタ 缶バッジ" autocomplete="off">
+          </label>
+          <label class="wide">
+            <span>除外語</span>
+            <input id="exclude-words" type="text" value="買取,譲渡,代行,仮約束済み,決まりました" autocomplete="off">
+          </label>
+        </form>
+
+        <div class="output-block">
+          <div>
+            <span class="label">コピー用検索文</span>
+            <p id="query-output" class="query-text"></p>
+          </div>
+          <div class="action-row">
+            <button id="copy-query" type="button">コピー</button>
+            <a id="open-x" class="primary-action" href="https://x.com/search" target="_blank" rel="noopener">Xで開く</a>
+            <button id="save-condition" type="button">条件保存</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="tool-panel" aria-labelledby="paste-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">paste filter</p>
+              <h2 id="paste-title">投稿文を貼り付けて判定</h2>
+            </div>
+            <button id="clear-posts" type="button" class="ghost-button">クリア</button>
+          </div>
+          <textarea id="post-input" placeholder="X検索結果から投稿文を貼り付けてください。複数投稿は空行、URL、または「---」で分けられます。"></textarea>
+          <div class="summary-row" aria-live="polite">
+            <span><strong id="match-count">0</strong> 該当</span>
+            <span><strong id="reverse-count">0</strong> 逆条件</span>
+            <span><strong id="unknown-count">0</strong> 判定不明</span>
+          </div>
+          <div id="results" class="results-list"></div>
+        </section>
+
+        <aside class="side-panel">
+          <section aria-labelledby="saved-title">
+            <div class="section-head compact">
+              <h2 id="saved-title">保存条件</h2>
+              <button id="clear-saved" type="button" class="ghost-button">全削除</button>
+            </div>
+            <div id="saved-list" class="saved-list"></div>
+          </section>
+
+          <section aria-labelledby="tips-title">
+            <h2 id="tips-title">検索のコツ</h2>
+            <ul class="tip-list">
+              <li>「譲」と「求」が同じ投稿にある前提で、貼り付け判定を本命にします。</li>
+              <li>「讓」「お譲り」「求む」「希望」などの表記ゆれを吸収します。</li>
+              <li>スクレイピングや自動DMは使わず、Xの検索画面を補助します。</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="monetize-title" class="ad-box">
+            <p class="ad-label">広告・アフィリエイト候補</p>
+            <h2 id="monetize-title">交換の梱包用品</h2>
+            <p>硬質ケース、OPP袋、カードスリーブ、補強材などへの導線をここに配置できます。</p>
+            <div class="shop-links">
+              <a href="https://www.amazon.co.jp/s?k=%E7%A1%AC%E8%B3%AA%E3%82%B1%E3%83%BC%E3%82%B9+OPP%E8%A2%8B" target="_blank" rel="noopener">Amazonで探す</a>
+              <a href="https://search.rakuten.co.jp/search/mall/%E7%A1%AC%E8%B3%AA%E3%82%B1%E3%83%BC%E3%82%B9+OPP%E8%A2%8B/" target="_blank" rel="noopener">楽天で探す</a>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
